@@ -1,0 +1,518 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --background: #080610;
+    --panel: #151122;
+    --panel-light: #20182f;
+    --purple: #8500ff;
+    --pink: #ff008c;
+    --text: #ffffff;
+    --muted: #b9b2c9;
+    --border: rgba(190, 120, 255, .35);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, #31005b 0%, transparent 42%),
+        var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: white;
+    text-decoration: none;
+}
+
+.brand strong {
+    color: var(--pink);
+}
+
+.brand-icon {
+    color: var(--pink);
+    font-size: 38px;
+    text-shadow: 0 0 18px var(--pink);
+}
+
+.btn-primary {
+    border: 0;
+    border-radius: 12px;
+    padding: 15px 23px;
+    color: white;
+    font-weight: 800;
+    background: linear-gradient(110deg, var(--purple), var(--pink));
+    box-shadow: 0 5px 25px rgba(190, 0, 255, .3);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 30px rgba(255, 0, 140, .45);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* BIENVENIDA Y LOGIN */
+
+.welcome-screen,
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background:
+        linear-gradient(90deg, rgba(5, 3, 12, .95), rgba(20, 0, 40, .7)),
+        url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1800') center/cover;
+}
+
+.welcome-content {
+    max-width: 1000px;
+    width: 100%;
+}
+
+.welcome-copy {
+    max-width: 650px;
+    margin-top: 100px;
+}
+
+.welcome-copy h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    font-weight: 900;
+    margin: 18px 0;
+    line-height: 1.05;
+}
+
+.welcome-copy p {
+    color: #ddd4eb;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.login-screen {
+    background:
+        linear-gradient(rgba(7, 3, 15, .82), rgba(7, 3, 15, .92)),
+        url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1600') center/cover;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(23, 19, 36, .96);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 36px;
+    box-shadow: 0 0 60px rgba(130, 0, 255, .25);
+}
+
+.brand-centered {
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.login-card h2 {
+    text-align: center;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-card small {
+    display: block;
+    text-align: center;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #d7cfe3;
+    margin: 15px 0 8px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    min-height: 43px;
+    border: 1px solid #39304e;
+    border-radius: 10px;
+    background: #100d1a;
+    color: white;
+    padding: 11px 13px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(255, 0, 140, .12);
+}
+
+select option {
+    background: #171122;
+    color: white;
+}
+
+.login-card .btn-primary {
+    margin-top: 20px;
+}
+
+.form-message {
+    color: #ff6b91;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 16px;
+}
+
+/* PANEL Y PESTAÑAS */
+
+#panel {
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid rgba(180, 100, 255, .18);
+    background: rgba(10, 7, 18, .92);
+}
+
+.topbar nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-button {
+    padding: 12px 18px;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    font-weight: 600;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: linear-gradient(110deg, var(--purple), #6500d8);
+    border-color: transparent;
+}
+
+.nav-button.logout:hover {
+    background: #a51b4c;
+}
+
+/* HERO */
+
+.hero-banner {
+    min-height: 280px;
+    padding: 55px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background:
+        linear-gradient(90deg, rgba(8, 3, 18, .96), rgba(32, 0, 65, .58), rgba(8, 3, 18, .65)),
+        url('https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1800') center 45%/cover;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-text h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15;
+    margin: 12px 0;
+    font-weight: 900;
+}
+
+.hero-text h1 span {
+    color: var(--pink);
+}
+
+.hero-text > p:last-child {
+    color: #ded4e9;
+}
+
+.hero-year {
+    text-align: right;
+    font-size: 30px;
+    font-style: italic;
+}
+
+.hero-year strong {
+    display: block;
+    font-size: clamp(55px, 8vw, 95px);
+    color: var(--pink);
+    text-shadow: 0 0 25px rgba(255, 0, 140, .6);
+}
+
+.eyebrow {
+    color: #ff55bd;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+/* CONTENIDO DE PESTAÑAS */
+
+.dashboard {
+    display: block;
+    padding: 20px 3%;
+}
+
+.events-panel,
+.purchase-panel {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    background: linear-gradient(145deg, #171326, #100d1b);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .2);
+}
+
+.purchase-panel {
+    max-width: 650px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.section-heading p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* CARRUSEL HORIZONTAL DE EVENTOS */
+
+.event-grid {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 8px 3px 18px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.event-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.event-grid::-webkit-scrollbar-track {
+    background: #21172e;
+    border-radius: 10px;
+}
+
+.event-grid::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    border-radius: 10px;
+}
+
+.event-card {
+    flex: 0 0 260px;
+    overflow: hidden;
+    border: 1px solid rgba(190, 120, 255, .48);
+    border-radius: 14px;
+    background: #0e0b18;
+    scroll-snap-align: start;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(166, 0, 255, .22);
+}
+
+.event-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.event-info {
+    padding: 15px;
+}
+
+.event-info h3 {
+    text-align: center;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.event-info p {
+    color: #d6cce4;
+    font-size: 12px;
+    margin: 9px 0;
+}
+
+.event-info .event-price {
+    color: #ff62bd;
+    font-weight: 800;
+}
+
+.event-info .btn-primary {
+    width: 100%;
+    padding: 11px 8px;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.disclaimer {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+/* FORMULARIO */
+
+.purchase-panel form {
+    width: 100%;
+}
+
+.purchase-panel input,
+.purchase-panel select {
+    min-height: 43px;
+    font-size: 13px;
+}
+
+.purchase-panel label {
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+.purchase-panel .btn-primary {
+    margin-top: 22px;
+}
+
+#resumen {
+    margin-top: 22px;
+    padding: 16px;
+    color: white;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    border-radius: 12px;
+    background: var(--panel-light);
+}
+
+#resumen:empty {
+    display: none;
+}
+
+#resumen button {
+    margin-top: 12px;
+}
+
+/* PIE DE PÁGINA */
+
+.footer {
+    border-top: 1px solid rgba(180, 100, 255, .2);
+    padding: 20px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer span,
+.footer strong {
+    color: var(--pink);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .topbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .topbar nav {
+        justify-content: center;
+    }
+
+    .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-year {
+        text-align: left;
+    }
+
+    .dashboard {
+        padding: 12px;
+    }
+
+    .events-panel,
+    .purchase-panel {
+        padding: 17px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .event-card {
+        flex-basis: 230px;
+    }
+
+    .nav-button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}

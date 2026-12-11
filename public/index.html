@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALI TICKETS | Conciertos 2027</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- BIENVENIDA -->
+    <section id="welcome" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="brand">
+                <span class="brand-icon">♫</span>
+                <span>CALI <strong>TICKETS</strong></span>
+            </div>
+
+            <div class="welcome-copy">
+                <p class="eyebrow">VIVE LA EXPERIENCIA</p>
+                <h1>La música nos une.</h1>
+                <p>Encuentra tus conciertos favoritos y disfruta los mejores espectáculos.</p>
+                <button class="btn-primary" onclick="mostrarLogin()">
+                    Ingresar a la plataforma
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INICIO DE SESIÓN -->
+    <section id="login" class="login-screen hidden">
+        <div class="login-card">
+            <div class="brand brand-centered">
+                <span class="brand-icon">♫</span>
+                <span>CALI <strong>TICKETS</strong></span>
+            </div>
+
+            <h2>Bienvenido a CALI TICKETS</h2>
+            <p>Ingresa tus datos para continuar</p>
+
+            <form id="formularioLogin">
+                <label for="usuario">Usuario</label>
+                <input id="usuario" type="text"
+                    placeholder="Ingrese su usuario"
+                    autocomplete="username" required>
+
+                <label for="password">Contraseña</label>
+                <input id="password" type="password"
+                    placeholder="Ingrese su contraseña"
+                    autocomplete="current-password" required>
+
+                <p id="mensajeError" class="form-message"></p>
+
+                <button class="btn-primary full-width" type="submit">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <small>Acceso de demostración académica</small>
+        </div>
+    </section>
+
+    <!-- VENTANA PRINCIPAL -->
+    <main id="panel" class="hidden">
+
+        <header class="topbar">
+            <a class="brand" href="#" onclick="mostrarEventos(); return false;">
+                <span class="brand-icon">♫</span>
+                <span>CALI <strong>TICKETS</strong></span>
+            </a>
+
+            <!-- TRES PESTAÑAS -->
+            <nav>
+                <button id="btnEventos" class="nav-button active"
+                    onclick="mostrarEventos()">Eventos</button>
+
+                <button id="btnCompra" class="nav-button"
+                    onclick="mostrarCompra()">Compra</button>
+
+                <button id="btnCerrarSesion" class="nav-button logout"
+                    onclick="cerrarSesion()">Cerrar sesión</button>
+            </nav>
+        </header>
+
+        <section class="hero-banner">
+            <div class="hero-text">
+                <p class="eyebrow">LA MEJOR EXPERIENCIA MUSICAL</p>
+                <h1>VIVE LA MÚSICA.<br>
+                    <span>DISFRUTA EL ESPECTÁCULO.</span>
+                </h1>
+                <p>Tu próximo concierto está aquí. Explora nuestra cartelera.</p>
+            </div>
+
+            <div class="hero-year">
+                <span>Conciertos</span>
+                <strong>2027</strong>
+            </div>
+        </section>
+
+        <div class="dashboard">
+
+            <!-- PESTAÑA EVENTOS -->
+            <section id="eventos" class="events-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">NO TE LOS PIERDAS</p>
+                        <h2>✦ Próximos conciertos</h2>
+                        <p>Descubre los artistas de nuestra cartelera.</p>
+                    </div>
+                </div>
+
+                <!-- CARRUSEL -->
+                <div id="carousel" class="event-grid">
+                    <p>Cargando conciertos...</p>
+                </div>
+
+                <p class="disclaimer">
+                    Las fechas y los precios son ilustrativos y corresponden
+                    a un proyecto académico.
+                </p>
+            </section>
+
+            <!-- PESTAÑA COMPRA -->
+            <section id="compra" class="purchase-panel hidden">
+
+                <div class="section-heading">
+                    <p class="eyebrow">ASEGURA TU LUGAR</p>
+                    <h2>🛒 Compra tus boletas</h2>
+                    <p>Completa tus datos para registrar la compra.</p>
+                </div>
+
+                <form id="formularioCompra">
+
+                    <label for="nombre">Primer nombre</label>
+                    <input id="nombre" name="nombre" type="text"
+                        placeholder="Tu primer nombre" required>
+
+                    <label for="apellido">Primer apellido</label>
+                    <input id="apellido" name="apellido" type="text"
+                        placeholder="Tu primer apellido" required>
+
+                    <label for="cedula">Número de cédula</label>
+                    <input id="cedula" name="cedula" type="text"
+                        inputmode="numeric"
+                        placeholder="Tu identificación"
+                        pattern="[0-9]{5,15}" required>
+
+                    <label for="evento">Selecciona un concierto</label>
+                    <select id="evento" name="evento" required>
+                        <option value="">Selecciona un evento</option>
+                        <option value="Don Omar">Don Omar</option>
+                        <option value="Karol G">Karol G</option>
+                        <option value="Feid">Feid</option>
+                        <option value="Carlos Vives">Carlos Vives</option>
+                        <option value="Andrés Cepeda">Andrés Cepeda</option>
+                    </select>
+
+                    <label for="cantidad">Cantidad de boletas</label>
+                    <select id="cantidad" name="cantidad" required>
+                        <option value="">Selecciona cantidad</option>
+                        <option value="1">1 boleta</option>
+                        <option value="2">2 boletas</option>
+                        <option value="3">3 boletas</option>
+                    </select>
+
+                    <label for="metodoPago">Método de pago</label>
+                    <select id="metodoPago" name="metodoPago" required disabled>
+                        <option value="">Completa primero tus datos</option>
+                        <option value="Tarjeta débito">Tarjeta débito</option>
+                        <option value="Tarjeta crédito">Tarjeta crédito</option>
+                        <option value="Punto de venta físico">Punto de venta físico</option>
+                    </select>
+
+                    <button class="btn-primary full-width" type="submit">
+                        Registrar compra
+                    </button>
+
+                </form>
+
+                <!-- ÁREA DE INFORMACIÓN DE LA COMPRA -->
+                <div id="resumen"></div>
+
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            <span>♫</span>
+            <p>© 2027 CALI TICKETS | Proyecto académico de Ingeniería de Sistemas</p>
+            <strong>La música nos une ♥</strong>
+        </footer>
+
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/compra.js"></script>
+    <script src="js/pdf.js"></script>
+
+</body>
+</html>
